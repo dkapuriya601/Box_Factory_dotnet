@@ -22,9 +22,16 @@ namespace WebApplication1.CustomerPages
 
         // Place Order
         protected global::System.Web.UI.WebControls.Label placeOrderSpecInline;
+        protected global::System.Web.UI.WebControls.ValidationSummary valSummaryCustomerPlaceOrder;
         protected global::System.Web.UI.WebControls.TextBox placeOrderQtyInput;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCustomerPortalQty;
+        protected global::System.Web.UI.WebControls.RangeValidator rvCustomerPortalQty;
         protected global::System.Web.UI.WebControls.TextBox placeOrderAddress;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCustomerPortalAddress;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revCustomerPortalAddress;
         protected global::System.Web.UI.WebControls.TextBox placeOrderPhone;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCustomerPortalPhone;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revCustomerPortalPhone;
         protected global::System.Web.UI.WebControls.TextBox placeOrderNotes;
         protected global::System.Web.UI.WebControls.Label summaryBoxType;
         protected global::System.Web.UI.WebControls.Label summaryBoxGsm;

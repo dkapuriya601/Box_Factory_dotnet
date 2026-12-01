@@ -184,7 +184,33 @@ namespace WebApplication1.CustomerPages
         // ==========================================
         protected void btnSubmitCustomerOrder_Click(object sender, EventArgs e)
         {
-            int qty = int.TryParse(placeOrderQtyInput.Text, out int q) && q > 0 ? q : 100;
+            // 1. Check ASP.NET Validation Controls
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            // 2. Explicit server-side validation
+            if (!int.TryParse(placeOrderQtyInput.Text, out int qty) || qty < 1 || qty > 100000)
+            {
+                ShowToast("Please enter a valid box quantity between 1 and 100,000.");
+                return;
+            }
+
+            string address = (placeOrderAddress.Text ?? string.Empty).Trim();
+            if (string.IsNullOrEmpty(address) || address.Length < 10)
+            {
+                ShowToast("Please enter a complete delivery address (at least 10 characters).");
+                return;
+            }
+
+            string phone = (placeOrderPhone.Text ?? string.Empty).Trim();
+            if (string.IsNullOrEmpty(phone))
+            {
+                ShowToast("Contact phone number is required.");
+                return;
+            }
+
             var customers = BoxFactoryRepository.GetCustomers();
             var cust = customers.FirstOrDefault(c => c.Id == CurrentCustomerId) ?? customers.First();
 

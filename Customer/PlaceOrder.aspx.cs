@@ -54,7 +54,39 @@ namespace WebApplication1.CustomerPages
 
         protected void btnSubmitCustomerOrder_Click(object sender, EventArgs e)
         {
-            int qty = int.TryParse(placeOrderQtyInput.Text, out int q) && q > 0 ? q : 100;
+            lblOrderError.Visible = false;
+            lblOrderError.Text = string.Empty;
+
+            // 1. Check ASP.NET Validation Controls (Client & Server)
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            // 2. Explicit Server-Side Validation
+            if (!int.TryParse(placeOrderQtyInput.Text, out int qty) || qty < 1 || qty > 100000)
+            {
+                lblOrderError.Text = "Please enter a valid box quantity between 1 and 100,000.";
+                lblOrderError.Visible = true;
+                return;
+            }
+
+            string address = (placeOrderAddress.Text ?? string.Empty).Trim();
+            if (string.IsNullOrEmpty(address) || address.Length < 10)
+            {
+                lblOrderError.Text = "Please provide a complete delivery address (minimum 10 characters).";
+                lblOrderError.Visible = true;
+                return;
+            }
+
+            string phone = (placeOrderPhone.Text ?? string.Empty).Trim();
+            if (string.IsNullOrEmpty(phone))
+            {
+                lblOrderError.Text = "Contact phone number is required.";
+                lblOrderError.Visible = true;
+                return;
+            }
+
             string custId = Session["CustomerId"] as string ?? "CUST-001";
             var customers = BoxFactoryRepository.GetCustomers();
             var cust = customers.FirstOrDefault(c => c.Id == custId) ?? customers.First();
